@@ -1,0 +1,130 @@
+/* WigelWorks design suite v1.1 · interface tokens (light theme)
+ *
+ * Import this file (it imports tokens.css, which stays the source of the seven brand colours):
+ *   <link rel="stylesheet" href="brand/ui-tokens.css">
+ * or, for the components as well, brand/ww-ui.css (which imports this file).
+ *
+ * Rule: no new colours. Every interface colour below is the brand colour itself or a mix of two
+ * of them (or of one with white or black), mixed in sRGB channel by channel and rounded:
+ *   mix(a, b, t) = a × (1 − t) + b × t        "paper + 16% ink" = mix(paper, ink, 0.16)
+ * The hex value is written out (so the file works in every browser); the comment names the mix.
+ * Contrast: WCAG 2.x ratios computed from these sRGB values. Text needs 4.5:1 (AA, normal size);
+ * graphics and control edges need 3:1. See brand/ui.md for the full table.
+ *
+ * Dark mode is NOT defined yet (see README, TODO). These tokens are for light surfaces only.
+ * The values were first derived and tested in the Magnificent Transposer (2026-12-21).
+ */
+@import url("tokens.css");
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Surfaces and lines ---------- */
+  --ww-surface: #FDFAF3;          /* cards, sheets, inputs: paper + 45% white */
+  --ww-surface-2: var(--ww-cream); /* inset trays, grouped controls: butter cream */
+  --ww-surface-3: #F3E7DD;        /* quiet fills, segmented tracks, disabled: paper + 6% ink */
+  --ww-line: #E4CFC8;             /* hairlines, card borders (decorative): paper + 16% ink */
+  --ww-line-strong: #CEAEAA;      /* button borders, dividers: paper + 30% ink */
+  --ww-line-control: #B07E7F;     /* edges that identify a control (inputs, selects): paper + 50% ink, 3.16:1 on paper, 3.28:1 on surface */
+  --ww-backdrop: rgba(99, 8, 20, .28); /* behind a sheet: ink at 28% */
+  --ww-score-paper: #FEFCFA;      /* a white "page" (sheet music, documents): paper + 75% white */
+  --ww-score-ink: #111111;        /* printed content on that page stays near-black: 18.45:1 */
+
+  /* ---------- Text ---------- */
+  /* --ww-text (ink) and --ww-text-inverse (cream) come from tokens.css. Ink on paper 12.31:1. */
+  --ww-text-2: #7B2E36;           /* secondary text, labels: ink + 16% paper, 8.48:1 on paper, 7.56:1 on surface-3 */
+  --ww-text-3: #914F54;           /* captions, placeholders, disabled text: ink + 30% paper, 5.62:1 on paper, 4.75:1 on action-soft (lowest) */
+
+  /* ---------- Action (petrol teal) ---------- */
+  --ww-action: var(--ww-teal);    /* primary buttons, selected state; paper text on it 4.77:1 (AA, just) */
+  --ww-action-hover: #1E635F;     /* teal + 18% black; paper on it 6.45:1 */
+  --ww-action-pressed: #1A5551;   /* teal + 30% black; paper on it 7.87:1 */
+  --ww-action-ink: var(--ww-paper); /* text and icons on --ww-action */
+  --ww-action-text: #1D5E5A;      /* the darker teal for teal TEXT and links: teal + 22% black, 6.92:1 on paper, 6.75:1 on cream.
+                                     Never set small text in plain teal on paper: 4.77:1 is too close to the line. */
+  --ww-action-soft: #E0E5DB;      /* selected chips, info banners, text selection: paper + 13% teal */
+  --ww-action-soft-ink: #1A5551;  /* text on action-soft: teal + 30% black, 6.66:1 */
+
+  /* ---------- Focus and disabled ---------- */
+  --ww-focus: var(--ww-teal);     /* focus ring colour: 4.77:1 on paper (graphic, > 3:1) */
+  --ww-focus-width: 3px;
+  --ww-focus-offset: 2px;
+  --ww-disabled-bg: var(--ww-surface-3);
+  --ww-disabled-text: var(--ww-text-3); /* 5.01:1 on surface-3: disabled stays readable */
+  --ww-disabled-opacity: .42;     /* for secondary controls that fade instead */
+
+  /* ---------- Status: ok (olive), warning (marigold), error (flame orange), info (teal) ---------- */
+  --ww-ok: #585426;               /* olive + 50% black, 7.15:1 on paper */
+  --ww-ok-soft: #ECE4C7;          /* paper + 22% olive; ok on it 6.08:1 */
+  --ww-ok-line: #D6CE9A;          /* paper + 50% olive */
+  --ww-warn-ink: var(--ww-ink);   /* warnings are ink text on a marigold tint: 10.98:1 */
+  --ww-warn-soft: #FCE7BC;        /* paper + 22% marigold */
+  --ww-warn-line: #FBD276;        /* paper + 55% marigold */
+  --ww-error: #A33219;            /* flame orange + 55% ink, 6.40:1 on paper */
+  --ww-error-soft: #FBE4D2;       /* paper + 12% orange; error on it 5.66:1 */
+  --ww-error-line: #F8BC99;       /* paper + 40% orange */
+  --ww-info-ink: var(--ww-action-soft-ink);
+  --ww-info-soft: var(--ww-action-soft);
+  --ww-info-line: #BBD0C7;        /* paper + 30% teal */
+
+  /* ---------- Live content: "now", playhead, selection bands ---------- */
+  --ww-now: #D8551E;              /* the thing happening now (note playing, item checked): orange + 18% ink, 3.70:1 on paper (graphic only, never text) */
+  --ww-now-soft: rgba(242, 102, 32, .18); /* flame orange at 18%; ink on it (over paper) 10.16:1 */
+  --ww-playhead: var(--ww-teal);  /* band behind the current position */
+  --ww-playhead-alpha: .17;       /* near-black content under it 14.73:1 */
+  --ww-selection: var(--ww-olive); /* a chosen range (passage, region) */
+  --ww-selection-alpha: .20;      /* fill; near-black content under it 15.77:1 */
+  --ww-selection-edge-alpha: .75; /* its outline */
+  --ww-attention: var(--ww-marigold); /* a glow or dot that asks for a look (e.g. out of range); one spark per view */
+
+  /* ---------- Radius ---------- */
+  /* --ww-radius (16px, cards) comes from tokens.css and equals --ww-radius-lg. */
+  --ww-radius-xs: 6px;
+  --ww-radius-sm: 8px;
+  --ww-radius-md: 12px;           /* buttons, inputs, banners */
+  --ww-radius-lg: 16px;           /* cards, sheets */
+  --ww-radius-xl: 20px;
+  --ww-radius-pill: 999px;        /* chips, step bars */
+
+  /* ---------- Space (4px grid) ---------- */
+  /* tokens.css keeps --ww-space-xs/sm/md/lg/xl (4/8/16/24/40). The numbered scale adds the steps between. */
+  --ww-space-1: 4px;
+  --ww-space-2: 8px;
+  --ww-space-3: 12px;
+  --ww-space-4: 16px;
+  --ww-space-5: 20px;
+  --ww-space-6: 24px;
+  --ww-space-8: 32px;
+  --ww-space-10: 40px;
+  --ww-tap: 44px;                 /* minimum touch target, every control on touch screens */
+
+  /* ---------- Type ---------- */
+  /* Families: --ww-heading-font and --ww-body-font from tokens.css. Never imitate the wordmark. */
+  --ww-mono-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ww-fs-xs: 12px;               /* fine print only */
+  --ww-fs-sm: 13px;               /* captions, footer */
+  --ww-fs-md: 14px;               /* labels, secondary text */
+  --ww-fs-base: 15px;             /* controls */
+  --ww-fs-lg: 16px;               /* body text */
+  --ww-fs-xl: 18px;               /* product name in the app bar, card titles */
+  --ww-fs-2xl: 22px;              /* section headings */
+  --ww-fs-3xl: clamp(28px, 3.6vw, 36px); /* page title */
+  --ww-lh: 1.5;                   /* body */
+  --ww-lh-snug: 1.35;             /* banners, dense lists */
+  --ww-lh-tight: 1.2;             /* headings, controls */
+  --ww-weight-regular: 400;
+  --ww-weight-medium: 500;
+  --ww-weight-semibold: 600;
+  --ww-weight-bold: 700;          /* headings and primary buttons */
+
+  /* ---------- Elevation: flat and warm, shadows in the ink colour, no glow ---------- */
+  --ww-shadow-edge: rgba(99, 8, 20, .08);
+  --ww-e1: 0 1px 0 rgba(99, 8, 20, .06);                                     /* resting cards, raised segment */
+  --ww-e2: 0 1px 0 rgba(99, 8, 20, .06), 0 4px 14px rgba(99, 8, 20, .07);   /* floating bars, menus */
+  --ww-e3: 0 2px 6px rgba(99, 8, 20, .08), 0 14px 36px rgba(99, 8, 20, .10); /* sheets, dialogs */
+
+  /* ---------- Motion ---------- */
+  --ww-ease: cubic-bezier(.2, .7, .2, 1);
+  --ww-dur-1: 120ms;              /* colour, press */
+  --ww-dur-2: 200ms;              /* open, rise */
+}

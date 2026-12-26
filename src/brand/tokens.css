@@ -1,0 +1,20 @@
+:root {
+  --ww-ink: #630814;
+  --ww-teal: #257974;
+  --ww-orange: #F26620;
+  --ww-marigold: #FAB518;
+  --ww-olive: #B1A84B;
+  --ww-cream: #FFF2D3;
+  --ww-paper: #FCF5EA;
+  --ww-bg: var(--ww-paper);
+  --ww-text: var(--ww-ink);
+  --ww-text-inverse: var(--ww-cream);
+  --ww-heading-font: "Trebuchet MS", "Avenir Next", system-ui, sans-serif;
+  --ww-body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ww-space-xs: 4px;
+  --ww-space-sm: 8px;
+  --ww-space-md: 16px;
+  --ww-space-lg: 24px;
+  --ww-space-xl: 40px;
+  --ww-radius: 16px;
+}

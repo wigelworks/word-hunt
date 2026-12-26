@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# dependencies and build output
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/
+
+# editor and system
+.DS_Store
+*.log
+
+# downloaded by `npm run setup`, too large for git
+public/models/
+public/ort/
+public/voice/
+.cache/
+
+# orchestrator state (only its config.toml is committed)
+.orchestrator/*
+!.orchestrator/config.toml
+
+# Words parents typed on the iPad, waiting for niqqud (the family's own data)
+inbox/

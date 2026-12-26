@@ -1,0 +1,247 @@
+/* WigelWorks design suite v1.1 · base interface stylesheet (light theme)
+ *
+ *   <link rel="stylesheet" href="brand/ww-ui.css">
+ *
+ * Plain CSS, no build step, no script. It imports ui-tokens.css (which imports tokens.css) and uses
+ * only those tokens. Every class starts with "ww-", so it can sit beside an app's own CSS.
+ * Components: page base, buttons (primary, secondary, quiet), segmented control, cards, chips,
+ * inputs and selects, banners, app bar (wordmark + product name), footer with credits link,
+ * popover sheet. On touch screens every control is at least 44 px (--ww-tap).
+ * See brand/ui.md for usage and demo/ui.html for every component.
+ */
+@import url("ui-tokens.css");
+
+/* ---------- Page base (opt in with class="ww-page" on <body>) ---------- */
+.ww-page {
+  margin: 0;
+  background: var(--ww-bg);
+  color: var(--ww-text);
+  font: var(--ww-weight-regular) var(--ww-fs-lg) / var(--ww-lh) var(--ww-body-font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+.ww-page *, .ww-page *::before, .ww-page *::after { box-sizing: border-box; }
+.ww-page ::selection { background: var(--ww-action-soft); }
+.ww-page h1, .ww-page h2, .ww-page h3 { font-family: var(--ww-heading-font); font-weight: var(--ww-weight-bold); line-height: var(--ww-lh-tight); }
+.ww-page a { color: var(--ww-action-text); text-underline-offset: 2px; }
+.ww-caption { color: var(--ww-text-3); font-size: var(--ww-fs-sm); }
+.ww-secondary { color: var(--ww-text-2); font-size: var(--ww-fs-md); }
+
+/* Focus: one visible ring everywhere, keyboard only */
+.ww-btn:focus-visible, .ww-chip:focus-visible, .ww-seg button:focus-visible,
+.ww-input:focus-visible, .ww-select:focus-visible, .ww-link:focus-visible, .ww-brand:focus-visible {
+  outline: var(--ww-focus-width) solid var(--ww-focus);
+  outline-offset: var(--ww-focus-offset);
+}
+
+/* ---------- Buttons ---------- */
+/* <button class="ww-btn">Secondary</button>
+   <button class="ww-btn ww-btn--primary">Primary</button>
+   <button class="ww-btn ww-btn--quiet">Quiet</button> */
+.ww-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ww-space-2);
+  min-height: var(--ww-tap);
+  padding: 9px var(--ww-space-4);
+  border: 1px solid var(--ww-line-strong);
+  border-radius: var(--ww-radius-md);
+  background: var(--ww-surface);
+  color: var(--ww-text);
+  font: var(--ww-weight-medium) var(--ww-fs-base) / var(--ww-lh-tight) var(--ww-body-font);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 0 var(--ww-shadow-edge);
+  touch-action: manipulation;
+}
+@media (hover: hover) {
+  .ww-btn:hover:not(:disabled) { background: var(--ww-surface-2); border-color: var(--ww-line-control); }
+}
+.ww-btn:active:not(:disabled) { background: var(--ww-surface-3); transform: translateY(1px); box-shadow: none; }
+.ww-btn:disabled { opacity: var(--ww-disabled-opacity); cursor: default; box-shadow: none; }
+
+.ww-btn--primary {
+  background: var(--ww-action);
+  border-color: var(--ww-action);
+  color: var(--ww-action-ink);
+  font-weight: var(--ww-weight-bold);
+  box-shadow: 0 2px 0 var(--ww-action-hover); /* a flat darker edge, no gradient or gloss */
+}
+@media (hover: hover) {
+  .ww-btn--primary:hover:not(:disabled) { background: var(--ww-action-hover); border-color: var(--ww-action-hover); }
+}
+.ww-btn--primary:active:not(:disabled) { background: var(--ww-action-pressed); border-color: var(--ww-action-pressed); }
+.ww-btn--primary:disabled { opacity: 1; background: var(--ww-disabled-bg); border-color: var(--ww-disabled-bg); color: var(--ww-disabled-text); }
+
+.ww-btn--quiet { background: none; border-color: transparent; box-shadow: none; color: var(--ww-text-2); }
+@media (hover: hover) {
+  .ww-btn--quiet:hover:not(:disabled) { background: var(--ww-surface-3); border-color: transparent; }
+}
+.ww-btn--icon { width: var(--ww-tap); padding: 0; }
+
+/* ---------- Segmented control ---------- */
+/* <div class="ww-seg" role="group" aria-label="Speed">
+     <button aria-pressed="true">100%</button><button aria-pressed="false">75%</button></div>
+   (tabs: role="tablist", buttons role="tab" with aria-selected) */
+.ww-seg {
+  display: inline-flex; gap: 2px; padding: 3px;
+  background: var(--ww-surface-3);
+  border-radius: var(--ww-radius-md);
+}
+.ww-seg button {
+  min-height: 38px; padding: 6px 14px;
+  border: 1px solid transparent; border-radius: 9px;
+  background: transparent; color: var(--ww-text-2);
+  font: var(--ww-weight-medium) var(--ww-fs-md) / var(--ww-lh-tight) var(--ww-body-font);
+  cursor: pointer; touch-action: manipulation;
+}
+.ww-seg button[aria-pressed="true"], .ww-seg button[aria-selected="true"] {
+  background: var(--ww-surface); color: var(--ww-text);
+  border-color: var(--ww-line); box-shadow: var(--ww-e1);
+  font-weight: var(--ww-weight-semibold);
+}
+
+/* ---------- Cards ---------- */
+/* <section class="ww-card"><h2 class="ww-card__title">…</h2>…</section>  ·  ww-card--tray for an inset group */
+.ww-card {
+  background: var(--ww-surface);
+  border: 1px solid var(--ww-line);
+  border-radius: var(--ww-radius-lg);
+  padding: var(--ww-space-4);
+  box-shadow: var(--ww-e1);
+}
+.ww-card__title { font-size: var(--ww-fs-2xl); margin: 0 0 var(--ww-space-3); }
+.ww-card--tray { background: var(--ww-surface-2); border-color: transparent; box-shadow: none; border-radius: var(--ww-radius-md); }
+
+/* ---------- Chips (wrapping choices) ---------- */
+/* <div class="ww-chips"><button class="ww-chip" aria-pressed="true">Treble</button>…</div> */
+.ww-chips { display: flex; flex-wrap: wrap; gap: var(--ww-space-2); }
+.ww-chip {
+  min-height: 36px; padding: 6px var(--ww-space-3);
+  border: 1px solid var(--ww-line-strong); border-radius: var(--ww-radius-pill);
+  background: var(--ww-surface); color: var(--ww-text);
+  font: var(--ww-weight-medium) var(--ww-fs-base) / var(--ww-lh-tight) var(--ww-body-font);
+  cursor: pointer; touch-action: manipulation;
+}
+.ww-chip[aria-pressed="true"] { background: var(--ww-action-soft); color: var(--ww-action-soft-ink); border-color: var(--ww-action); }
+
+/* ---------- Inputs and selects ---------- */
+/* <label class="ww-label" for="x">Instrument</label><select class="ww-select" id="x">…</select> */
+.ww-label { display: block; margin: var(--ww-space-3) 0 6px; color: var(--ww-text-2); font-size: var(--ww-fs-md); font-weight: var(--ww-weight-medium); }
+.ww-input, .ww-select {
+  width: 100%; min-height: var(--ww-tap);
+  padding: 9px var(--ww-space-3);
+  border: 1px solid var(--ww-line-control); /* 3:1 or more: the edge says "this is a field" */
+  border-radius: var(--ww-radius-md);
+  background-color: var(--ww-surface); color: var(--ww-text);
+  font: var(--ww-weight-regular) var(--ww-fs-lg) / var(--ww-lh-tight) var(--ww-body-font); /* 16px: no zoom on iOS */
+}
+.ww-input::placeholder { color: var(--ww-text-3); opacity: 1; }
+.ww-input:disabled, .ww-select:disabled { background-color: var(--ww-disabled-bg); color: var(--ww-disabled-text); border-color: var(--ww-line-strong); }
+.ww-input[aria-invalid="true"] { border-color: var(--ww-error); }
+.ww-select {
+  appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+  /* chevron in text-3 (#914F54) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 8l4 4 4-4' fill='none' stroke='%23914F54' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;
+}
+
+/* ---------- Banners (inline status) ---------- */
+/* <p class="ww-banner ww-banner--warn">…</p>  ·  --ok, --warn, --error, --info. Say it in words too, not by colour only. */
+.ww-banner {
+  margin: var(--ww-space-3) 0; padding: 10px 14px;
+  border: 1px solid; border-radius: var(--ww-radius-md);
+  font-size: var(--ww-fs-md); line-height: var(--ww-lh-snug);
+}
+.ww-banner--ok    { background: var(--ww-ok-soft);    color: var(--ww-ok);       border-color: var(--ww-ok-line); }
+.ww-banner--warn  { background: var(--ww-warn-soft);  color: var(--ww-warn-ink);  border-color: var(--ww-warn-line); }
+.ww-banner--error { background: var(--ww-error-soft); color: var(--ww-error);    border-color: var(--ww-error-line); }
+.ww-banner--info  { background: var(--ww-info-soft);  color: var(--ww-info-ink);  border-color: var(--ww-info-line); }
+
+/* ---------- App bar: wordmark + product name ---------- */
+/* <header class="ww-appbar"><div class="ww-appbar__in">
+     <a class="ww-brand" href="/"><img class="ww-brand__wordmark" src="wordmark.svg" alt="WigelWorks">
+       <span class="ww-brand__sep" aria-hidden="true"></span>
+       <span class="ww-brand__product">The Product Name</span></a>
+     … actions …
+   </div></header>
+   The lockup rule (brand/ui.md): wordmark unchanged, at least 140 px wide (148 here); clear space a quarter of the
+   W's cap height (≈ 0.057 × the wordmark's width, 9 px at 148 px); a 2 × 28 px rule in line-strong with 14 px on each
+   side; then the product name as plain text in the headline stack, 18 px bold, ink. */
+.ww-appbar { background: var(--ww-paper); border-bottom: 1px solid var(--ww-line); }
+.ww-appbar__in {
+  max-width: 1240px; margin: 0 auto; padding: 0 var(--ww-space-4);
+  min-height: 64px; display: flex; align-items: center; gap: var(--ww-space-4);
+}
+.ww-appbar__actions { margin-left: auto; display: flex; align-items: center; gap: var(--ww-space-2); }
+.ww-brand { display: flex; align-items: center; gap: 14px; flex: none; color: inherit; text-decoration: none; border-radius: var(--ww-radius-sm); }
+.ww-brand__wordmark { display: block; width: 148px; min-width: 140px; height: auto; margin: 9px 0; }
+.ww-brand__sep { width: 2px; height: 28px; border-radius: 2px; background: var(--ww-line-strong); flex: none; }
+.ww-brand__product {
+  margin: 0; color: var(--ww-text);
+  font: var(--ww-weight-bold) var(--ww-fs-xl) / 1.1 var(--ww-heading-font);
+  letter-spacing: 0; white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .ww-brand { gap: 10px; }
+  .ww-brand__wordmark { width: 140px; }
+  .ww-brand__sep { height: 24px; }
+  .ww-brand__product { font-size: var(--ww-fs-lg); }
+  /* A long name may switch to a shorter form here (ui.md); never shrink the wordmark below 140 px. */
+  .ww-brand__product-long { display: none; }
+}
+
+/* ---------- Footer with credits link ---------- */
+/* <footer class="ww-footer"><span>Made by WigelWorks</span>
+     <button class="ww-link" popovertarget="credits">Credits</button></footer> */
+.ww-footer {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--ww-space-2);
+  padding: var(--ww-space-4); color: var(--ww-text-3); font-size: var(--ww-fs-sm);
+}
+.ww-link {
+  min-height: 36px; padding: 4px 10px;
+  border: 0; border-radius: var(--ww-radius-sm); background: none;
+  color: var(--ww-action-text); font: var(--ww-weight-semibold) var(--ww-fs-sm) / var(--ww-lh-tight) var(--ww-body-font);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  display: inline-flex; align-items: center;
+}
+
+/* ---------- Popover sheet (HTML popover attribute: no script; closes with Esc or a tap outside) ---------- */
+/* <div class="ww-sheet" id="credits" popover>
+     <div class="ww-sheet__head"><h2>Credits</h2>
+       <button class="ww-btn ww-btn--quiet ww-btn--icon" popovertarget="credits" popovertargetaction="hide" aria-label="Close">✕</button></div>
+     …</div> */
+.ww-sheet {
+  width: min(560px, calc(100vw - 32px)); max-height: min(80vh, 720px); overflow: auto;
+  margin: auto; padding: var(--ww-space-5) var(--ww-space-6) var(--ww-space-6);
+  border: 1px solid var(--ww-line-strong); border-radius: var(--ww-radius-lg);
+  background: var(--ww-surface); color: var(--ww-text); box-shadow: var(--ww-e3);
+  font: var(--ww-weight-regular) var(--ww-fs-base) / var(--ww-lh) var(--ww-body-font);
+}
+.ww-sheet::backdrop { background: var(--ww-backdrop); }
+.ww-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--ww-space-3); }
+.ww-sheet__head h2 { margin: 0; font: var(--ww-weight-bold) var(--ww-fs-2xl) / var(--ww-lh-tight) var(--ww-heading-font); }
+.ww-sheet h3 { margin: var(--ww-space-4) 0 var(--ww-space-1); font: var(--ww-weight-bold) var(--ww-fs-base) / var(--ww-lh-tight) var(--ww-heading-font); }
+.ww-sheet p { margin: var(--ww-space-2) 0 0; color: var(--ww-text-2); }
+.ww-sheet a { color: var(--ww-action-text); font-weight: var(--ww-weight-semibold); text-underline-offset: 2px; }
+
+/* ---------- Live marks (bands over content; the content beneath stays legible) ---------- */
+.ww-band-playhead { background: color-mix(in srgb, var(--ww-playhead) calc(var(--ww-playhead-alpha) * 100%), transparent); }
+.ww-band-selection {
+  background: color-mix(in srgb, var(--ww-selection) calc(var(--ww-selection-alpha) * 100%), transparent);
+  outline: 2px solid color-mix(in srgb, var(--ww-selection) calc(var(--ww-selection-edge-alpha) * 100%), transparent);
+}
+.ww-now { color: var(--ww-now); }
+
+/* ---------- Touch screens: every control at least 44 px ---------- */
+@media (pointer: coarse) {
+  .ww-seg button, .ww-chip, .ww-link { min-height: var(--ww-tap); }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ww-btn, .ww-chip, .ww-seg button, .ww-input, .ww-select, .ww-link {
+    transition: background-color var(--ww-dur-1) var(--ww-ease), border-color var(--ww-dur-1) var(--ww-ease),
+                color var(--ww-dur-1) var(--ww-ease), box-shadow var(--ww-dur-1) var(--ww-ease), transform 80ms var(--ww-ease);
+  }
+}
